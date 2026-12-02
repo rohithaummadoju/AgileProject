@@ -240,6 +240,7 @@ The SQLite database (`agile_tracker.db`) defines four tables and three indexes:
 - **Sequential Integer Story Points:** Enforcing positive sequential integers (`1, 2, 3, 4, ...`) makes estimation straightforward for small teams and feeds directly into burndown calculations, while trading off custom non-numeric or fractional scales.
 - **SQLite + In-Memory Job Store:** SQLite provides zero-config local persistence suitable for small teams, and an in-memory `ThreadPoolExecutor` job map keeps background burndown generation simple without external brokers—with the tradeoff that in-flight report job metadata is not persisted across process restarts and write concurrency is bounded by SQLite locking.
 
+
 ---
 
 
@@ -265,8 +266,8 @@ AI assistance was used during development to structure the multi-page Flask rout
 
 ## What You Would Improve or Build Next With More Time
 1.**Task Scheduling & Date Management:** Add start dates, due dates, and completion dates for tasks. Implement deadline tracking, overdue task indicators, upcoming deadline reminders, and date-based task filtering to help team members plan their work, prioritize activities, and complete tasks within the scheduled time.
-2. **Authentication, Role-Based Access Control & Audit Trail:** Add user accounts, session/token authentication, and an immutable activity/audit log recording who changed statuses, story points, or comments and when.
-3. **Rich Comments & Mentions:** Support editing existing comments, `@mentions` for team members, filtering/searching comments, and automatic cascade cleanup if a story with comments is deleted after its tasks are removed.
-4. **Interactive Sprint & Board Views:** Add drag-and-drop Kanban/scrum boards, sprint cycles/milestones, WIP limits, and configurable burndown chart time series (e.g., daily snapshots rather than story-step snapshots).
-5. **Automated Test Suite & CI:** Add unit and integration tests (`pytest`) covering API validation, completion/deletion guards, comment CRUD, and background job retry behavior, wired into a CI pipeline.
+2.**Authentication, Role-Based Access Control & Audit Trail:** Add user accounts, session/token authentication, and an immutable activity/audit log recording who changed statuses, story points, or comments and when.
+3.**Rich Comments & Mentions:** Support editing existing comments, `@mentions` for team members, filtering/searching comments, and automatic cascade cleanup if a story with comments is deleted after its tasks are removed.
+4.**Interactive Sprint & Board Views:** Add drag-and-drop Kanban/scrum boards, sprint cycles/milestones, WIP limits, and configurable burndown chart time series (e.g., daily snapshots rather than story-step snapshots).
+5.**Automated Test Suite & CI:** Add unit and integration tests (`pytest`) covering API validation, completion/deletion guards, comment CRUD, and background job retry behavior, wired into a CI pipeline.
 
