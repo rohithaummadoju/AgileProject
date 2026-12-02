@@ -20,7 +20,7 @@ git clone <your-repository-url>
 cd <your-repository-directory>
 
 python -m venv .venv
-source .venv/bin/activate        # On Windows (Command Prompt): .venv\Scripts\activate.bat
+.venv\Scripts\Activate.ps1       # On Windows (Command Prompt): .venv\Scripts\activate.bat
                                 # On Windows (PowerShell): .venv\Scripts\Activate.ps1
 
 pip install --upgrade pip
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 ### 3. Configure Environment Variables (Optional)
 
 ```bash
-export AGILE_DB_PATH="agile_tracker.db"   # Defaults to agile_tracker.db in the working directory
+$env:AGILE_DB_PATH="agile_tracker.db"   # Defaults to agile_tracker.db in the working directory
 ```
 
 
@@ -51,7 +51,7 @@ Open `http://127.0.0.1:5000` in your browser. On first startup, `init_db()` auto
 
 ## Project Overview & Architecture Notes
 
-kpit-agile-workflow/
+AgileProject/
 
 ├── [app.py](http://app.py)                  # Flask routes, REST API, SQLite layer, comments & async burndown worker
 
@@ -71,6 +71,17 @@ kpit-agile-workflow/
 
     └── task_detail.html    # Task detail, status editing & task comments tracking
 
+### Key Features
+
+- Project creation and management.
+- User Story and Task management.
+- Task assignment to team members.
+- Status and priority tracking.
+- Comments on projects, stories, and tasks.
+- Interactive burndown chart.
+- Asynchronous report generation.
+- Workflow completion validation.
+- SQLite database integration.
 ### Multi-Page Hierarchy & Navigation
 
 - `/` **(**`templates/index.html`**) — Home & Projects Dashboard:**
